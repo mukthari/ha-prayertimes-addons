@@ -1,18 +1,14 @@
-name: "Prayer Times Calculator"
+name: "Prayer Times"
 version: "2.1.0"
 slug: "prayer_times"
-description: "Beautiful prayer times calculator with countdown and Hijri calendar"
+description: "Beautiful prayer times calculator with countdown"
 arch:
-  - armhf
-  - armv7
   - aarch64
-  - amd64
-  - i386
+  - armv7
+  - armhf
 startup: application
 boot: auto
 host_network: false
-host_dbus: false
-privileged: []
 ports:
   "8080/tcp": 8080
 ports_description:
@@ -20,17 +16,18 @@ ports_description:
 map:
   - config:rw
   - ssl:ro
-  - share:rw
 options:
   city: "Neduntheru"
   country: "India"
   method: "karachi"
   timezone: "Asia/Kolkata"
-  port: 8080
 schema:
   city: str
   country: str
   method: list(isna|karachi|mwl|makkah|egypt)
   timezone: str
-  port: int
-# Remove the image line for local build
+# This tells Supervisor to build the image
+build_from:
+  aarch64: python:3.9-alpine
+  armv7: python:3.9-alpine
+  armhf: python:3.9-alpine
