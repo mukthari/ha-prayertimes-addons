@@ -1136,9 +1136,9 @@ def get_next_event(prayer_times):
 @app.route('/')
 def index():
     """Main route displaying prayer times"""
-    city = request.args.get('city', os.getenv('CITY', 'Chennai'))
+    city = request.args.get('city', os.getenv('CITY', 'Neduntheru'))
     country = request.args.get('country', os.getenv('COUNTRY', 'India'))
-    method = request.args.get('method', os.getenv('METHOD', 'isna')).lower()
+    method = request.args.get('method', os.getenv('METHOD', 'karachi')).lower()
     
     # Get current date information
     now = datetime.now()
